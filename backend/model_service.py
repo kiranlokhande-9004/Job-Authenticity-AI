@@ -91,10 +91,14 @@ async def classify_job(job_title, company_name, job_description):
 
         if response.status_code != 200:
 
-            raise HTTPException(
-                status_code=502,
-                detail="Hosted AI inference request failed."
-            )
+    print("ADAPTION API ERROR")
+    print("Status Code:", response.status_code)
+    print("Response:", response.text[:2000])
+
+    raise HTTPException(
+        status_code=502,
+        detail=f"Adaption API returned status {response.status_code}."
+    )
 
         result = response.json()
 
