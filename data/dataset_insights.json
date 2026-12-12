@@ -1,0 +1,214 @@
+{
+    "dataset": {
+        "total_records": 63017,
+        "classification_records": 12224,
+        "other_records": 50793,
+        "columns": [
+            "original_prompt",
+            "original_completion",
+            "enhanced_prompt",
+            "enhanced_completion",
+            "expand_row_source",
+            "domain"
+        ]
+    },
+    "class_distribution": {
+        "real": {
+            "count": 6754,
+            "percentage": 55.25
+        },
+        "fake": {
+            "count": 5470,
+            "percentage": 44.75
+        }
+    },
+    "dataset_quality": {
+        "missing_values": {
+            "domain": 15571
+        },
+        "missing_job_descriptions": 0,
+        "duplicate_postings": 0,
+        "unique_postings": 12224,
+        "label_conflicts": 0
+    },
+    "text_analysis": {
+        "average_characters": 675.5,
+        "average_words": 96.98,
+        "minimum_characters": 14,
+        "maximum_characters": 4000
+    },
+    "domains": {
+        "Blank": 2278,
+        "career-workplace": 9847,
+        "hr": 99
+    },
+    "sources": {
+        "original": 12224
+    },
+    "keywords": {
+        "real": [
+            {
+                "word": "team",
+                "count": 3455
+            },
+            {
+                "word": "years",
+                "count": 2574
+            },
+            {
+                "word": "skills",
+                "count": 2224
+            },
+            {
+                "word": "business",
+                "count": 2135
+            },
+            {
+                "word": "new",
+                "count": 2042
+            },
+            {
+                "word": "management",
+                "count": 2000
+            },
+            {
+                "word": "must",
+                "count": 1924
+            },
+            {
+                "word": "sales",
+                "count": 1839
+            },
+            {
+                "word": "development",
+                "count": 1823
+            },
+            {
+                "word": "through",
+                "count": 1684
+            },
+            {
+                "word": "via",
+                "count": 1633
+            },
+            {
+                "word": "services",
+                "count": 1604
+            },
+            {
+                "word": "design",
+                "count": 1499
+            },
+            {
+                "word": "marketing",
+                "count": 1477
+            },
+            {
+                "word": "salary",
+                "count": 1475
+            },
+            {
+                "word": "product",
+                "count": 1474
+            },
+            {
+                "word": "software",
+                "count": 1468
+            },
+            {
+                "word": "ability",
+                "count": 1466
+            },
+            {
+                "word": "competitive",
+                "count": 1452
+            },
+            {
+                "word": "customer",
+                "count": 1447
+            }
+        ],
+        "fake": [
+            {
+                "word": "send",
+                "count": 1706
+            },
+            {
+                "word": "needed",
+                "count": 1450
+            },
+            {
+                "word": "via",
+                "count": 1331
+            },
+            {
+                "word": "must",
+                "count": 1188
+            },
+            {
+                "word": "hiring",
+                "count": 1157
+            },
+            {
+                "word": "pay",
+                "count": 1138
+            },
+            {
+                "word": "years",
+                "count": 1092
+            },
+            {
+                "word": "interview",
+                "count": 1090
+            },
+            {
+                "word": "just",
+                "count": 1080
+            },
+            {
+                "word": "home",
+                "count": 1014
+            },
+            {
+                "word": "skills",
+                "count": 995
+            },
+            {
+                "word": "data",
+                "count": 983
+            },
+            {
+                "word": "start",
+                "count": 880
+            },
+            {
+                "word": "management",
+                "count": 880
+            },
+            {
+                "word": "provide",
+                "count": 879
+            },
+            {
+                "word": "team",
+                "count": 859
+            },
+            {
+                "word": "per",
+                "count": 856
+            },
+            {
+                "word": "salary",
+                "count": 789
+            },
+            {
+                "word": "earn",
+                "count": 770
+            },
+            {
+                "word": "need",
+                "count": 758
+            }
+        ]
+    }
+}

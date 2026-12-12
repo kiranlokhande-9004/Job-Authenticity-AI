@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+pandas
+numpy
+scikit-learn
+joblib
+python-multipart

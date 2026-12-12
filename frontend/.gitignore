@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+frontend/node_modules/
+frontend/dist/
+backend/*.db
+*.tgz
+*.safetensors
+*.pt
+*.pth
+*.bin
