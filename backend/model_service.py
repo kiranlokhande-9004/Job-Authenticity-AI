@@ -97,6 +97,12 @@ async def classify_job(job_title, company_name, job_description):
             )
 
         result = response.json()
+	print("ADAPTION TOP-LEVEL KEYS:", list(result.keys()) if isinstance(result, dict) else type(result).__name__)
+
+if isinstance(result, dict):
+    print("OUTPUT_TEXT:", repr(result.get("output_text")))
+    print("OUTPUT:", repr(result.get("output"))[:3000])
+
 
     except httpx.TimeoutException:
         raise HTTPException(
