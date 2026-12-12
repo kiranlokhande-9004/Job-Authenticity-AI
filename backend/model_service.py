@@ -69,7 +69,7 @@ async def classify_job(job_title, company_name, job_description):
         "instructions": instructions,
         "input": user_input,
         "temperature": 0,
-        "max_output_tokens": 400,
+        "max_output_tokens": 1500,
         "store": False
     }
 
