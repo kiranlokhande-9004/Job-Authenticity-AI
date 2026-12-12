@@ -1,4 +1,4 @@
-import os
+﻿import os
 import json
 import re
 import httpx
@@ -202,3 +202,4 @@ async def classify_job(job_title, company_name, job_description):
             str(item) for item in indicators
         ]
     }
+
