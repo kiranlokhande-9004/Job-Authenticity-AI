@@ -89,16 +89,15 @@ async def classify_job(job_title, company_name, job_description):
                 json=payload
             )
 
-        if response.status_code != 200:
+                if response.status_code != 200:
+            print("ADAPTION API ERROR")
+            print("Status Code:", response.status_code)
+            print("Response:", response.text[:2000])
 
-    print("ADAPTION API ERROR")
-    print("Status Code:", response.status_code)
-    print("Response:", response.text[:2000])
-
-    raise HTTPException(
-        status_code=502,
-        detail=f"Adaption API returned status {response.status_code}."
-    )
+            raise HTTPException(
+                status_code=502,
+                detail=f"Adaption API returned status {response.status_code}."
+            )
 
         result = response.json()
 
