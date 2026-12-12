@@ -7,7 +7,6 @@ from fastapi import HTTPException
 
 
 API_URL = "https://api.prod.adaptionlabs.ai/api/v1/responses"
-
 MODEL_ID = "qwen3.8-27b"
 
 
@@ -80,16 +79,14 @@ async def classify_job(job_title, company_name, job_description):
     }
 
     try:
-
         async with httpx.AsyncClient(timeout=120) as client:
-
             response = await client.post(
                 API_URL,
                 headers=headers,
                 json=payload
             )
 
-                if response.status_code != 200:
+        if response.status_code != 200:
             print("ADAPTION API ERROR")
             print("Status Code:", response.status_code)
             print("Response:", response.text[:2000])
@@ -102,14 +99,12 @@ async def classify_job(job_title, company_name, job_description):
         result = response.json()
 
     except httpx.TimeoutException:
-
         raise HTTPException(
             status_code=504,
             detail="AI model request timed out."
         )
 
     except httpx.RequestError:
-
         raise HTTPException(
             status_code=502,
             detail="Unable to connect to Adaption AI service."
@@ -117,30 +112,23 @@ async def classify_job(job_title, company_name, job_description):
 
     text = result.get("output_text", "")
 
-    # Fallback: extract text from response output items.
     if not text:
-
         parts = []
 
         for item in result.get("output", []):
-
             if item.get("type") == "message":
-
                 for content in item.get("content", []):
-
                     if content.get("type") == "output_text":
                         parts.append(content.get("text", ""))
 
         text = "\n".join(parts)
 
     if not text:
-
         raise HTTPException(
             status_code=502,
             detail="AI model returned an empty response."
         )
 
-    # Remove optional Markdown code fences.
     text = re.sub(
         r"^```(?:json)?\s*|\s*```$",
         "",
@@ -148,11 +136,9 @@ async def classify_job(job_title, company_name, job_description):
     )
 
     try:
-
         prediction_data = json.loads(text)
 
     except json.JSONDecodeError:
-
         match = re.search(r"\{.*\}", text, re.DOTALL)
 
         if not match:
@@ -175,14 +161,12 @@ async def classify_job(job_title, company_name, job_description):
     ).upper().strip()
 
     if prediction not in ["REAL", "FAKE"]:
-
         raise HTTPException(
             status_code=502,
             detail="AI returned an invalid classification."
         )
 
     explanation = prediction_data.get("explanation", "")
-
     indicators = prediction_data.get("indicators", [])
 
     if not isinstance(explanation, str):
